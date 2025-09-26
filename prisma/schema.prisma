@@ -8,21 +8,65 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  firstName String
-  lastName  String
-  phone     String   @unique
-  password  String
-  address   String   @default("")
-  email     String   @default("")
-  job       String   @default("")
-  avatar    String   @default("")
-  role      Role     @default(User)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         String     @id @default(uuid())
+  firstName  String
+  lastName   String
+  phone      String     @unique
+  password   String
+  email      String     @default("")
+  job        String     @default("")
+  avatar     String     @default("")
+  role       Role       @default(User)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  properties Property[]
 }
 
 enum Role {
   User
   Admin
+}
+
+model Property {
+  id                  String       @id @default(uuid())
+  type                Type
+  number_of_bedrooms  Int
+  is_empty            Boolean
+  facilities          String[]     @default([])
+  address             String
+  district            String
+  lng                 Float
+  lat                 Float
+  area                Float
+  infrastructure_area Float
+  construction_year   Int
+  descriptions        String
+  imageUrls           String[]     @default([])
+  rent_value          BigInt
+  mortgage_value      BigInt
+  city                City
+  floor               Int?
+  apartment_per_floor Int?
+  all_floors          Int?
+  geoLocation         GeoLoaction?
+  ownerId             String
+  owner               User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  cretedAt            DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+}
+
+enum Type {
+  Villa
+  Apartment
+  Villa_Apartment
+}
+
+enum GeoLoaction {
+  North
+  South
+}
+
+enum City {
+  Tehran
+  Karaj
 }
