@@ -17,9 +17,11 @@ model User {
   job        String     @default("")
   avatar     String     @default("")
   role       Role       @default(User)
+  favorites  Favorite[]
+  properties Property[] @relation("user-properties")
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
-  properties Property[]
+  Property   Property[]
 }
 
 enum Role {
@@ -50,9 +52,20 @@ model Property {
   all_floors          Int?
   geoLocation         GeoLoaction?
   ownerId             String
-  owner               User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  owner               User         @relation("user-properties", fields: [ownerId], references: [id], onDelete: Cascade)
+  favoredBy           Favorite[]
   cretedAt            DateTime     @default(now())
   updatedAt           DateTime     @updatedAt
+  User                User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId              String?
+}
+
+model Favorite {
+  userId     String
+  propertyId String
+  user       User     @relation(fields: [userId], references: [id])
+  property   Property @relation(fields: [propertyId], references: [id])
+  @@id([userId, propertyId])
 }
 
 enum Type {

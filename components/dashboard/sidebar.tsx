@@ -12,13 +12,13 @@ const Sidebar = ({user ,mode} :{user:User , mode:string}) => {
                         <p className='text-gray-600'>{user?.phone}</p>
                     </div>
                 </div>
-                <Link className={`flex gap-2.5 items-center px-4 border-r-3 ${mode === "a" ? "border-primary text-primary " : "border-transparent text-gray-700"} `} href='/dashboard?mode=a'>
+                <Link className={`flex gap-2.5 items-center px-4 border-r-3 ${mode === "edit-profile" ? "border-primary text-primary " : "border-transparent text-gray-700"} `} href='/dashboard?mode=edit-profile'>
                 <Image src='/svgs/profile1.svg' alt='' width={24} height={24} />
                 ویرایش اطلاعات</Link>
-                <Link className={`flex gap-2.5 items-center px-4 border-r-3 ${mode === "b" ? "border-primary text-primary " : " border-transparent text-gray-700"}`} href='/dashboard?mode=b'>
+                <Link className={`flex gap-2.5 items-center px-4 border-r-3 ${mode === "my-advertisement" ? "border-primary text-primary " : " border-transparent text-gray-700"}`} href='/dashboard?mode=my-advertisement'>
                 <Image src='/svgs/megaphone.svg' alt='' width={24} height={24} />
                 آگهی های من</Link>
-                <Link className={`flex gap-2.5 items-center px-4 border-r-3 ${mode === "c" ? "border-primary text-primary " : "border-transparent text-gray-700"}`} href='/dashboard?mode=c'>
+                <Link className={`flex gap-2.5 items-center px-4 border-r-3 ${mode === "saved-advertisement" ? "border-primary text-primary" : "border-transparent text-gray-700"}`} href='/dashboard?mode=saved-advertisement'>
                 <Image src='/svgs/favorite.svg' alt='' width={24} height={24} />
                 آگهی های ذخیره شده</Link>
                 <Link className={`flex gap-2.5 items-center px-4 border-r-3 ${mode === "d" ? "border-primary text-primary" :"border-transparent text-gray-700"}`} href='/dashboard?mode=d'>
