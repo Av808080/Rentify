@@ -18,7 +18,7 @@ const EditProfile = ({ user }: { user: User }) => {
     }, [state])
 
     return (
-        <section className='flex-4/5 flex flex-col gap-8'>
+        <div className='flex flex-col gap-8'>
             <h2 className='text-2xl font-extrabold'>ویرایش اطلاعات</h2>
             <div className='flex items-end gap-8'>
                 <Image src={user.avatar || "/images/unknown-avatar.png"} alt='' width={136} height={136} className='rounded-full object-cover w-36 h-36' />
@@ -47,7 +47,7 @@ const EditProfile = ({ user }: { user: User }) => {
                     {isPending && <MiniSpinner />}
                 </button>
             </form>
-        </section>
+        </div>
     )
 }
 
