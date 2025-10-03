@@ -13,8 +13,8 @@ const SavedAdvertisement = async () => {
     </div>
 
   return (
-    <div className='grid grid-cols-3 gap-x-6'>
-      {savedAds.map(ad => <PropertyCard key={ad.propertyId} advertisement={ad.property} isSaved />)}
+    <div className='grid grid-cols-3 gap-x-6 gap-y-10'>
+      {savedAds.reverse().map(ad => <PropertyCard key={ad.propertyId} advertisement={ad.property} isSaved />)}
     </div>
   )
 }

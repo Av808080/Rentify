@@ -2,7 +2,7 @@ import { MapIcon } from "@/constants/MapIcon"
 import { LocationSelector } from "@/types/stepProps.type";
 import { MapContainer, Marker, Popup, TileLayer, useMapEvents } from "react-leaflet"
 
-const LocationSeletor = ({ onSetLocation }:LocationSelector) => {
+const LocationSeletor = ({ onSetLocation }:{onSetLocation: (lat: number, lng: number) => void}) => {
     useMapEvents({
         click: (e) => {
             onSetLocation(e.latlng.lat, e.latlng.lng)
@@ -21,7 +21,7 @@ const Map = ({ onSetLocation, lat = 35.74, lng = 51.3 }: LocationSelector) => {
             <Marker position={[lat, lng]} icon={MapIcon}>
                 {/* <Popup>
                 </Popup> */}
-                <LocationSeletor onSetLocation={onSetLocation} />
+               { onSetLocation && <LocationSeletor onSetLocation={onSetLocation} />}
             </Marker>
         </MapContainer>
     )

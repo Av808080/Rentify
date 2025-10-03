@@ -17,7 +17,7 @@ export type StepProps = {
 };
 
 export type LocationSelector = {
-  onSetLocation: (lat: number, lng: number) => void;
+  onSetLocation?: (lat: number, lng: number) => void;
   lat?: number;
   lng?: number;
 };
