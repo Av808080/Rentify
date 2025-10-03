@@ -21,18 +21,18 @@ const Navbar = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     <span className="w-8 h-1.5 rounded-lg block bg-black rotate-45 translate-y-2.5"></span>
                     <span className="w-8 h-1.5 rounded-lg block bg-black -rotate-45" ></span>
                 </button>
-                <li><Link onClick={closeMenu} className='hover:text-primary duration-200' href="/">رهن و اجاره خانه</Link></li>
+                <li><Link onClick={closeMenu} className='hover:text-primary duration-200' href="/rent">رهن و اجاره خانه</Link></li>
                 <li><Link onClick={closeMenu} className='hover:text-primary duration-200' href="/blogs">بلاگ رنتی فای</Link></li>
                 <li><Link onClick={closeMenu} className='hover:text-primary duration-200' href="/about-us">درباره رنتی فای</Link></li>
                 <li className='md:hidden'> <Link onClick={closeMenu} className='hover:text-primary duration-200' href='/advertisement'>ثبت آگهی رایگان</Link> </li>
                 <div className='w-full px-4 sm:px-8 mt-auto md:hidden'>
                     {isLoggedIn ?
-                        <Link href='/dashboard' className='block w-full text-center bg-teal-600 hover:bg-teal-600/90 px-4 py-2 rounded-md text-white duration-200'>حساب من </Link>
+                        <Link href='/dashboard?mode=edit-profile' className='block w-full text-center bg-teal-600 hover:bg-teal-600/90 px-4 py-2 rounded-md text-white duration-200'>حساب من </Link>
                         : <Link href='/auth?mode=login' className='w-full block text-center px-4 py-2 rounded-md text-white duration-200 bg-teal-600 hover:bg-teal-600/90'>ورود | ثبت نام </Link>}
                 </div>
             </ul>
             <div className='md:flex hidden gap-2 items-center'>
-                {isLoggedIn ? <Link href='/dashboard' className='bg-teal-600 hover:bg-teal-600/90 text-white px-4 py-2 rounded-md duration-200'>حساب من </Link> : <Link className='bg-teal-600 hover:bg-teal-600/90 duration-200 text-white px-4 py-2 rounded-md' href='/auth?mode=login'>ورود | ثبت نام</Link>
+                {isLoggedIn ? <Link href='/dashboard?mode=edit-profile' className='bg-teal-600 hover:bg-teal-600/90 text-white px-4 py-2 rounded-md duration-200'>حساب من </Link> : <Link className='bg-teal-600 hover:bg-teal-600/90 duration-200 text-white px-4 py-2 rounded-md' href='/auth?mode=login'>ورود | ثبت نام</Link>
                 }
                 <Link href='/advertisement' className='bg-primary px-4 py-2 rounded-md text-white hover:bg-primary/90 duration-200'>ثبت آگهی رایگان </Link>
             </div>
