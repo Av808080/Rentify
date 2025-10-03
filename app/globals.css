@@ -8,3 +8,8 @@
   --font-vazirmatn: Vazirmatn, "sans-serif";
   --breakpoint-md:796px;
 }
+@layer base{
+  .leaflet-container{
+    z-index: 0 !important;
+  }
+}
