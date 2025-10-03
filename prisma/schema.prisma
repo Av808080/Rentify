@@ -63,8 +63,8 @@ model Property {
 model Favorite {
   userId     String
   propertyId String
-  user       User     @relation(fields: [userId], references: [id])
-  property   Property @relation(fields: [propertyId], references: [id])
+  user       User     @relation(fields: [userId], references: [id] , onDelete: Cascade)
+  property   Property @relation(fields: [propertyId], references: [id] , onDelete: Cascade)
   @@id([userId, propertyId])
 }
 
