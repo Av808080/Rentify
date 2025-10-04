@@ -4,6 +4,7 @@ import EditProfile from './edit-profile';
 import SpinnerContainer from '../shared/SpinnerContainer';
 import MyAdvertisement from './my-advertisement';
 import SavedAdvertisement from './saved-advertisement';
+import VisitRequestPage from './VisitRequestPage';
 
 const Dashboard = async ({ mode }: { mode: string }) => {
     const user = await getAuth()
@@ -21,6 +22,11 @@ const Dashboard = async ({ mode }: { mode: string }) => {
                     <h2 className='text-2xl font-extrabold mb-8'>آگهی های ذخیره شده</h2>
                     <SpinnerContainer><SavedAdvertisement /></SpinnerContainer>
                 </>
+                }
+                {
+                    mode === 'visit-request' && <>
+                    <VisitRequestPage />
+                    </>
                 }
             </section>
         </main>

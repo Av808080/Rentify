@@ -19,6 +19,7 @@
     "react-dom": "19.1.0",
     "react-hot-toast": "^2.6.0",
     "react-leaflet": "^5.0.0",
+    "react-multi-date-picker": "^4.5.2",
     "uploadthing": "^7.7.4"
   },
   "devDependencies": {
