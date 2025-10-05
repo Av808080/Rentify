@@ -5,6 +5,7 @@ import SpinnerContainer from '../shared/SpinnerContainer';
 import MyAdvertisement from './my-advertisement';
 import SavedAdvertisement from './saved-advertisement';
 import VisitRequestPage from './VisitRequestPage';
+import MyVisitRequests from './MyVisitRequests';
 
 const Dashboard = async ({ mode }: { mode: string }) => {
     const user = await getAuth()
@@ -25,7 +26,18 @@ const Dashboard = async ({ mode }: { mode: string }) => {
                 }
                 {
                     mode === 'visit-request' && <>
-                    <VisitRequestPage />
+                     <h2 className='text-2xl font-extrabold mb-8'>لیست درخواست های بازدید</h2>
+                        <SpinnerContainer>
+                            <VisitRequestPage />
+                        </SpinnerContainer>
+                    </>
+                } 
+                 {
+                    mode === 'my-visit-requests' && <>
+                     <h2 className='text-2xl font-extrabold mb-8'> لیست درخواست های بازدید من</h2>
+                        <SpinnerContainer>
+                           <MyVisitRequests />
+                        </SpinnerContainer>
                     </>
                 }
             </section>

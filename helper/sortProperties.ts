@@ -4,7 +4,7 @@ import { SortBy } from "@/types/sortBy.type";
 export function sortProperties(properties: Property[], sortBy: SortBy) {
   if (sortBy === "newest")
     properties = properties.sort(
-      (a, b) => b.cretedAt.getTime() - a.cretedAt.getTime()
+      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
     );
   if (sortBy === "high-price")
     properties = properties.sort(

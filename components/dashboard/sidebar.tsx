@@ -25,9 +25,13 @@ const Sidebar =  async({ user, mode }: { user: User, mode: string }) => {
                 <Image src='/svgs/favorite.svg' alt='' width={24} height={24} />
                 آگهی های ذخیره شده</Link>
                 <Link className={`flex gap-2.5 items-center px-4 border-r-3 ${mode === "visit-request" ? "border-primary text-primary " : " border-transparent text-gray-700"}`} href='/dashboard?mode=visit-request'>
-                <Image src='/svgs/megaphone.svg' alt='' width={24} height={24} />
+                <Image src='/svgs/request.svg' alt='' width={24} height={24} />
                 درخواست بازدید
-                <span className='bg-primary text-white animate-pulse hover:animate-none w-8 h-8 rounded-full flex justify-center items-center pt-1'>{numberOfVisitRequests?._count}</span>
+               {!!numberOfVisitRequests?._count && <span className='bg-primary text-white animate-pulse hover:animate-none w-8 h-8 rounded-full flex justify-center items-center pt-1'>{numberOfVisitRequests?._count}</span>}
+                </Link>
+                   <Link className={`flex gap-2.5 items-center px-4 border-r-3 ${mode === "my-visit-requests" ? "border-primary text-primary" : "border-transparent text-gray-700"}`} href='/dashboard?mode=my-visit-requests'>
+                <Image src='/svgs/domain.svg' alt='' width={24} height={24} />
+                درخواست های بازدید من
                 </Link>
             <Link className={`flex gap-2.5 items-center px-4 border-r-3 ${mode === "d" ? "border-primary text-primary" : "border-transparent text-gray-700"}`} href='/dashboard?mode=d'>
                 <Image src='/svgs/compress.svg' alt='' width={24} height={24} />

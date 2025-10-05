@@ -7,21 +7,34 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model VisitRequest {
+  propertyId  String
+  Property    Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  visitedDate String
+  status      Status   @default(pending)
+  createdAt   DateTime @default(now())
+
+  @@id([propertyId, userId, visitedDate])
+}
+
 model User {
-  id         String     @id @default(uuid())
-  firstName  String
-  lastName   String
-  phone      String     @unique
-  password   String
-  email      String     @default("")
-  job        String     @default("")
-  avatar     String     @default("")
-  role       Role       @default(User)
-  favorites  Favorite[]
-  properties Property[] @relation("user-properties")
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
-  Property   Property[]
+  id           String         @id @default(uuid())
+  firstName    String
+  lastName     String
+  phone        String         @unique
+  password     String
+  email        String         @default("")
+  job          String         @default("")
+  avatar       String         @default("")
+  role         Role           @default(User)
+  favorites    Favorite[]
+  properties   Property[]     @relation("user-properties")
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  Property     Property[]
+  VisitRequest VisitRequest[]
 }
 
 enum Role {
@@ -30,11 +43,12 @@ enum Role {
 }
 
 model Property {
-  id                  String       @id @default(uuid())
+  id                  String         @id @default(uuid())
+  status              Status         @default(pending)
   type                Type
   number_of_bedrooms  Int
   is_empty            Boolean
-  facilities          String[]     @default([])
+  facilities          String[]       @default([])
   address             String
   district            String
   lng                 Float
@@ -43,7 +57,7 @@ model Property {
   infrastructure_area Float
   construction_year   Int
   descriptions        String
-  imageUrls           String[]     @default([])
+  imageUrls           String[]       @default([])
   rent_value          BigInt
   mortgage_value      BigInt
   city                City
@@ -52,19 +66,22 @@ model Property {
   all_floors          Int?
   geoLocation         GeoLoaction?
   ownerId             String
-  owner               User         @relation("user-properties", fields: [ownerId], references: [id], onDelete: Cascade)
+  owner               User           @relation("user-properties", fields: [ownerId], references: [id], onDelete: Cascade)
   favoredBy           Favorite[]
-  cretedAt            DateTime     @default(now())
-  updatedAt           DateTime     @updatedAt
-  User                User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  User                User?          @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId              String?
+  VisitRequest        VisitRequest[]
 }
 
 model Favorite {
   userId     String
   propertyId String
-  user       User     @relation(fields: [userId], references: [id] , onDelete: Cascade)
-  property   Property @relation(fields: [propertyId], references: [id] , onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
   @@id([userId, propertyId])
 }
 
@@ -82,4 +99,10 @@ enum GeoLoaction {
 enum City {
   Tehran
   Karaj
+}
+
+enum Status {
+  pending
+  accepted
+  rejected
 }
