@@ -1,9 +1,9 @@
 import Rent from "@/components/rent"
-import { SortBy } from "@/types/sortBy.type"
+import { SearchParams } from "@/types/filterOption.type"
 
-const RentPage = async ({ searchParams }: { searchParams: Promise<{ sort_by: SortBy }> }) => {
-    const sortBy = (await searchParams).sort_by || "newest"
-    return <Rent sortBy={sortBy} />
+const RentPage = async ({ searchParams }: { searchParams: Promise<SearchParams> }) => {
+    const _searchParams = await searchParams
+    return <Rent searchParams={_searchParams} />
 }
 
 export default RentPage

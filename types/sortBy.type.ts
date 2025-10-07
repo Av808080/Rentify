@@ -1,1 +1,0 @@
-export type SortBy = "newest" | "high-price" | "low-price"
