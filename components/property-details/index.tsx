@@ -30,8 +30,8 @@ const PropertyDetails = async ({ property, id, isPropertySaved }: { isPropertySa
                         <p className='flex items-center gap-1 text-gray-600'>
                             <Image src='/svgs/clock.svg' alt='' width={24} height={24} />
                             {formatTime(new Date(property.createdAt).getTime())} پیش</p>
-                        <p className='font-semibold text-xl'>رهن : {convertToPersianNumber(Number(property.mortgage_value))} تومان </p>
-                        <p className='font-semibold text-xl'>اجاره : {convertToPersianNumber(Number(property.rent_value))} تومان </p>
+                        <p className='font-semibold text-xl'>رهن : {property.mortgage_value.toLocaleString("fa-IR")} تومان </p>
+                        <p className='font-semibold text-xl'>اجاره : {property.rent_value.toLocaleString("fa-IR")} تومان </p>
                     </div>
                     <div className='border-b-2 border-gray-300 pb-8 '>
                         <h2 className='font-bold text-xl py-2 border-b-2 border-primary w-fit mb-8'>اطلاعات اصلی </h2>

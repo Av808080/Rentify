@@ -17,7 +17,7 @@ const MyAdvertisement = async () => {
         </div>
 
     return (
-        <div className='grid grid-cols-3 gap-x-6 gap-y-10'>
+        <div className='grid md:grid-cols-3 grid-cols-1 place-items-center gap-x-6 gap-y-10'>
             {advertisements.reverse().map(ad => <PropertyCard key={ad.id} advertisement={ad}
                 isSaved={!!(savedAds.find(s => s.propertyId === ad.id))} isDeletable />
             )}

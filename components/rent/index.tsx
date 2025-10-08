@@ -5,18 +5,17 @@ import FilterProperties from './FilterProperties'
 import { SearchParams, SortBy } from '@/types/filterOption.type'
 
 const Rent = ({ searchParams }: { searchParams: SearchParams }) => {
-    const sortBy = searchParams.sort_by || "newest"    
+    const sortBy = searchParams.sort_by || "newest"
 
-    const createUrlSearchParams = (sort_by: SortBy) => {        
+    const createUrlSearchParams = (sort_by: SortBy) => {
         const s = new URLSearchParams()
         Object.entries(searchParams).forEach(([key, value]) => {
-            if (key === "sort_by") {
+            if (key === "sort_by")
                 s.delete("sort_by")
-                s.set("sort_by", sort_by)
-            }
             else
                 s.set(key, value as string)
         })
+        s.set("sort_by", sort_by)
         return `/rent?${s}`
     }
 

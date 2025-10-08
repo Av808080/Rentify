@@ -5,6 +5,7 @@ export function filterProperties(
   properties: Property[],
   searchParams: SearchParams
 ) {
+  if (!searchParams?.sort_by) searchParams.sort_by = "newest";
   if (searchParams.sort_by === "newest")
     properties = properties.sort(
       (a, b) => b.createdAt.getTime() - a.createdAt.getTime()

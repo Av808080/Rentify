@@ -6,14 +6,14 @@ import Image from "next/image"
 import Modal from "../ui/Modal"
 import { convertToPersianNumber } from "@/helper/convertNumberToPersian"
 import Input from "../ui/Input"
-import { FilterOptions, PropertyType } from "@/types/filterOption.type"
+import { PropertyType } from "@/types/filterOption.type"
 
 const FilterProperties = () => {
     const [isModalOpen, setIsModalOpen] = useState(false)
     const [isOpenMenu, setIsOpenMenu] = useState("")
     const router = useRouter()
     const _searchParams = useSearchParams()
-    const defaultValue: FilterOptions = {
+    const defaultValue = {
         max_rent_value: _searchParams.get("max_rent_value") || "",
         min_rent_value: _searchParams.get("min_rent_value") || "",
         max_mortgage_value: _searchParams.get("max_mortgage_value") || "",
@@ -23,7 +23,7 @@ const FilterProperties = () => {
         max_area: _searchParams.get("max_area") || "",
         min_area: _searchParams.get("min_area") || "",
         number_of_bedrooms: Number(_searchParams.get("number_of_bedrooms")) || 0,
-        type: [] as PropertyType[]
+        type: _searchParams.getAll("type") as PropertyType[] || []
     }
     const [filters, setFilters] = useState(defaultValue)
 
@@ -31,7 +31,6 @@ const FilterProperties = () => {
         const searchParams = new URLSearchParams()
         const sort_by = _searchParams.get("sort_by")
         if (sort_by) searchParams.set("sort_by", sort_by)
-
         Object.entries(filters).forEach(([key, value]) => {
             if (typeof value === 'object') {
                 if (searchParams.has(key))
@@ -57,8 +56,7 @@ const FilterProperties = () => {
     }
 
     const clearInput = (name: string) => {
-
-        setFilters(f => ({ ...f, [name]: defaultValue[name] }))
+        setFilters(f => ({ ...f, [name]: "" }))
     }
 
     return (
