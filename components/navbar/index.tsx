@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 const Navbar = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
-    const closeMenu = ()=> setIsMenuOpen(false)
+    const closeMenu = () => setIsMenuOpen(false)
 
     return (
         <nav className='flex justify-between items-center gap-2 py-2'>
@@ -15,7 +15,9 @@ const Navbar = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                 <span className={`w-8 h-1.5 rounded-lg block bg-black duration-200`}></span>
                 <span className={`w-8 h-1.5 rounded-lg block bg-black duration-200`}></span>
             </button>
-            <Image src='/svgs/logo1.svg' alt='logo' width={132} height={52} />
+            <Link href='/'>
+                <Image src='/svgs/logo1.svg' alt='logo' width={132} height={52} />
+            </Link>
             <ul className={`flex items-center md:gap-4 font-semibold fixed md:relative top-0 right-0 bg-white md:bg-transparent shadow-lg shadow-slate-400 md:shadow-none h-screen md:h-fit w-1/3 max-[480px]:w-1/2 md:w-fit flex-col md:flex-row gap-8 py-4 overflow-y-scroll md:overflow-visible ${isMenuOpen ? "translate-x-0" : "translate-x-[100%]"} md:translate-0 duration-200 z-30`}>
                 <button className='flex flex-col gap-1 cursor-pointer md:hidden' onClick={closeMenu}>
                     <span className="w-8 h-1.5 rounded-lg block bg-black rotate-45 translate-y-2.5"></span>

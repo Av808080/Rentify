@@ -7,3 +7,13 @@ export async function getAllProperties() {
     console.log({ err });
   }
 }
+
+export async function getNewProperties(){
+  try {
+    return await prisma.property.findMany({
+      take:8
+    });
+  } catch (err) {
+    console.log({ err });
+  }
+}
