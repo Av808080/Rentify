@@ -22,10 +22,10 @@ const Rent = ({ searchParams }: { searchParams: SearchParams }) => {
     return (
         <main>
             <div className='flex gap-6 items-center'>
-                <h1 className="font-bold text-3xl my-8">رهن و اجاره آپارتمان</h1>
+                <h1 className="font-bold text-2xl sm:text-3xl my-8">رهن و اجاره آپارتمان</h1>
                 <FilterProperties />
             </div>
-            <div className={`flex gap-6 text-lg font-semibold  `}>
+            <div className={`flex gap-6 text-lg font-semibold max-[480px]:justify-center `}>
                 <Link className={`py-2 ${sortBy === 'newest' ? "text-primary border-b-2 border-primary" : "text-gray-600"}`} href={createUrlSearchParams("newest")}>جدیدترین</Link>
                 <Link className={`py-2 ${sortBy === 'high-price' ? "text-primary border-b-2 border-primary" : "text-gray-600"}`} href={createUrlSearchParams("high-price")}>گران ترین</Link>
                 <Link className={`py-2 ${sortBy === 'low-price' ? "text-primary border-b-2 border-primary" : "text-gray-600"}`} href={createUrlSearchParams("low-price")}>ارزان ترین</Link>

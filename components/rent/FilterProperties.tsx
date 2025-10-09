@@ -65,7 +65,7 @@ const FilterProperties = () => {
                 <span className="absolute top-0 -left-1 block bg-red-600 w-3 h-3 rounded-full border border-white"></span>
                 فیلترها</h3>
             {isModalOpen && <Modal closeModal={() => setIsModalOpen(false)}>
-                <div className="flex flex-col gap-4 min-w-md lg:min-w-lg">
+                <div className="flex flex-col gap-4 max-[500px]:min-w-[260px] min-w-sm lg:min-w-lg">
                     <div className="flex justify-between items-center cursor-pointer" onClick={() => setIsOpenMenu(s => s === "type" ? "" : "type")} >
                         <span>نوع ملک</span> <DownArrow isOpen={isOpenMenu === 'type'} /> </div>
                     {
@@ -137,7 +137,7 @@ const FilterProperties = () => {
                             </div>
                         </div>
                     }
-                    <div className="flex gap-4 ">
+                    <div className="flex gap-2.5 sm:gap-4">
                         <Link href='/rent' className="text-primary bg-white py-2 flex-1 rounded-lg ring-1 ring-primary text-center" onClick={() => { setFilters(defaultValue); setIsModalOpen(false) }} > حذف همه فیلترها</Link>
                         <button className="bg-primary hover:bg-primary/90 duration-200 text-white py-2 flex-1 rounded-lg ring-1 ring-primary cursor-pointer" onClick={seeResults}>مشاهده نتایج</button>
                     </div>
