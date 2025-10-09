@@ -11,10 +11,10 @@ const LocationSeletor = ({ onSetLocation }:{onSetLocation: (lat: number, lng: nu
     return null
 }
 
-const Map = ({ onSetLocation, lat = 35.74, lng = 51.3 }: LocationSelector) => {
+const Map = ({ onSetLocation, lat = 35.74, lng = 51.3 , zoom=13 }: LocationSelector) => {
 
     return (
-        <MapContainer className="w-full h-full" center={[lat, lng]} zoom={13} scrollWheelZoom={false}>
+        <MapContainer className="w-full h-full" center={[lat, lng]} zoom={zoom} scrollWheelZoom={false}>
             <TileLayer
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />

@@ -18,6 +18,7 @@ export type StepProps = {
 
 export type LocationSelector = {
   onSetLocation?: (lat: number, lng: number) => void;
+  zoom?:number
   lat?: number;
   lng?: number;
 };

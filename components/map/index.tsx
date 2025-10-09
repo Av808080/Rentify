@@ -5,9 +5,9 @@ import { LocationSelector } from "@/types/stepProps.type"
 
 const _Map = dynamic(() => import("@/components/map/map"), { ssr: false })
 
-const Map = ({ onSetLocation , lat , lng } :LocationSelector) => {
+const Map = ({ onSetLocation , lat , lng ,zoom } :LocationSelector) => {
   return (
-    <_Map onSetLocation={onSetLocation} lat={lat} lng={lng} />
+    <_Map onSetLocation={onSetLocation} lat={lat} lng={lng} zoom={zoom} />
   )
 }
 
