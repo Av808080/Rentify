@@ -4,8 +4,14 @@ import { prisma } from "../prisma";
 import { comparePassword, hashPassword } from "@/helper/hashPassword";
 import { clearAccessToken, setAccessToken } from "@/helper/accessToken";
 import { createToken } from "@/helper/token";
+import { convertZodErrorsToString } from "@/helper/convertZodErrorsToString";
 import { AuthMode } from "@/types/AuthMode";
 import { prevState } from "@/types/prevState.type";
+import {
+  LoginUserSchema,
+  RegisterUserSchema,
+  UserInputFields,
+} from "@/schemas/user.Schema";
 
 export async function login(mode: AuthMode, _: prevState, formData: FormData) {
   const firstName = formData.get("firstName") as string;
@@ -13,6 +19,13 @@ export async function login(mode: AuthMode, _: prevState, formData: FormData) {
   const phone = formData.get("phone") as string;
   const password = formData.get("password") as string;
   const acceptedRules = !!(formData.get("rulesAccepted") as string);
+  const values: UserInputFields = {
+    firstName,
+    lastName,
+    phone,
+    password,
+    acceptedRules,
+  };
   const errors = {
     firstName: "",
     lastName: "",
@@ -20,67 +33,13 @@ export async function login(mode: AuthMode, _: prevState, formData: FormData) {
     password: "",
     acceptedRules: "",
   };
-  const values = { firstName, lastName, phone, password, acceptedRules };
   if (mode === "register") {
-    if (!firstName || firstName.trim().length < 3)
-      return {
-        values,
-        errors: {
-          ...errors,
-          firstName: "نام باید حداقل 3 حرف باشد.",
-        },
-      };
-    if (!lastName || lastName.trim().length < 3)
-      return {
-        values,
-        errors: {
-          ...errors,
-          lastName: "نام باید حداقل 3 حرف باشد.",
-        },
-      };
-    if (
-      !phone ||
-      phone.trim().length !== 11 ||
-      !phone.startsWith("09") ||
-      /^(\+\d{1,2}\s)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}$/.test(phone) ||
-      isNaN(+phone)
-    )
-      return {
-        values,
-        errors: {
-          ...errors,
-          phone: "شماره معتبر نمیباشد.",
-        },
-      };
-    if (!password || password.trim().length < 8)
-      return {
-        values,
-        errors: {
-          ...errors,
-          password: "رمزعبور باید حداقل 8 حرف باشد.",
-        },
-      };
-    if (!acceptedRules)
-      return {
-        values,
-        errors: {
-          ...errors,
-          acceptedRules: "برای ثبت نام لازم است قوانین را تایید کنید.",
-        },
-      };
     try {
-      const isExistedUser = await prisma.user.findFirst({
-        where: {
-          phone,
-        },
-      });
-      if (isExistedUser)
+      const { error } = await RegisterUserSchema.safeParseAsync(values);
+      if (error)
         return {
           values,
-          errors: {
-            ...errors,
-            phone: "این شماره قبلا ثبت شده است.",
-          },
+          errors: { ...errors, ...convertZodErrorsToString(error) },
         };
       const hashedPassword = await hashPassword(password);
       const res = await prisma.user.create({
@@ -102,45 +61,27 @@ export async function login(mode: AuthMode, _: prevState, formData: FormData) {
       return {
         values,
         errors,
-        ack: 2,
+        ack: 0,
       };
     }
-    // redirect("/");
   } // End of Register
 
   if (mode === "login") {
-    if (
-      !phone ||
-      phone.trim().length !== 11 ||
-      !phone.startsWith("09") ||
-      /^(\+\d{1,2}\s)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}$/.test(phone) ||
-      isNaN(+phone)
-    )
-      return {
-        values,
-        errors: {
-          ...errors,
-          phone: "شماره معتبر نمیباشد.",
-        },
-      };
-    if (!password || password.trim().length < 8)
-      return {
-        values,
-        errors: {
-          ...errors,
-          password: "رمزعبور نامعتبر است.",
-        },
-      };
-
     try {
+      const { error } = await LoginUserSchema.safeParseAsync({
+        phone,
+        password,
+      });
+      if (error)
+        return {
+          values,
+          errors: { ...errors, ...convertZodErrorsToString(error) },
+        };
       const existedUser = await prisma.user.findUnique({ where: { phone } });
       if (!existedUser)
         return {
           values,
-          errors: {
-            ...errors,
-            phone: "کاربری با این شماره وجود ندارد.",
-          },
+          errors: { ...errors, phone: "کاربری با این شماره وجود ندارد." },
         };
       const isPasswordValid = await comparePassword(
         existedUser.password,
@@ -151,7 +92,7 @@ export async function login(mode: AuthMode, _: prevState, formData: FormData) {
           values,
           errors: {
             ...errors,
-            password: "رمزعبور نامعتبر است.",
+            password: "رمزعبور صحیح نمیباشد.",
           },
         };
       await setAccessToken(createToken({ ...existedUser, password }));
