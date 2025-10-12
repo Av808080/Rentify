@@ -1,6 +1,5 @@
 import { UploadButton } from '@/utils/uploadThing'
 import Image from 'next/image'
-import React from 'react'
 import toast from 'react-hot-toast'
 
 const Step6 = ({ onSetImageUrls, imageUrls }: { onSetImageUrls: (imageUrls: string[]) => void, imageUrls: string[] }) => {

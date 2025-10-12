@@ -6,12 +6,16 @@ import { clearAccessToken, setAccessToken } from "@/helper/accessToken";
 import { createToken } from "@/helper/token";
 import { convertZodErrorsToString } from "@/helper/convertZodErrorsToString";
 import { AuthMode } from "@/types/AuthMode";
-import { prevState } from "@/types/prevState.type";
 import {
   LoginUserSchema,
   RegisterUserSchema,
   UserInputFields,
-} from "@/schemas/user.Schema";
+} from "@/schemas/user.schema";
+
+type Errors = { [key in keyof UserInputFields]?: string };
+type prevState =
+  | { values: UserInputFields; ack?: number; errors?: Errors }
+  | undefined;
 
 export async function login(mode: AuthMode, _: prevState, formData: FormData) {
   const firstName = formData.get("firstName") as string;
@@ -26,20 +30,14 @@ export async function login(mode: AuthMode, _: prevState, formData: FormData) {
     password,
     acceptedRules,
   };
-  const errors = {
-    firstName: "",
-    lastName: "",
-    phone: "",
-    password: "",
-    acceptedRules: "",
-  };
+
   if (mode === "register") {
     try {
       const { error } = await RegisterUserSchema.safeParseAsync(values);
       if (error)
         return {
           values,
-          errors: { ...errors, ...convertZodErrorsToString(error) },
+          errors: { ...convertZodErrorsToString(error) } as Errors,
         };
       const hashedPassword = await hashPassword(password);
       const res = await prisma.user.create({
@@ -53,14 +51,14 @@ export async function login(mode: AuthMode, _: prevState, formData: FormData) {
       await setAccessToken(createToken({ ...res, password }));
       return {
         values,
-        errors,
+        errors: {} ,
         ack: 1,
       };
     } catch (err) {
       console.log({ err });
       return {
         values,
-        errors,
+        errors: {} ,
         ack: 0,
       };
     }
@@ -75,13 +73,13 @@ export async function login(mode: AuthMode, _: prevState, formData: FormData) {
       if (error)
         return {
           values,
-          errors: { ...errors, ...convertZodErrorsToString(error) },
+          errors: { ...convertZodErrorsToString(error) },
         };
       const existedUser = await prisma.user.findUnique({ where: { phone } });
       if (!existedUser)
         return {
           values,
-          errors: { ...errors, phone: "کاربری با این شماره وجود ندارد." },
+          errors: { phone: "کاربری با این شماره وجود ندارد." },
         };
       const isPasswordValid = await comparePassword(
         existedUser.password,
@@ -91,21 +89,20 @@ export async function login(mode: AuthMode, _: prevState, formData: FormData) {
         return {
           values,
           errors: {
-            ...errors,
             password: "رمزعبور صحیح نمیباشد.",
           },
         };
       await setAccessToken(createToken({ ...existedUser, password }));
       return {
         values,
-        errors,
+        errors: {} as Errors,
         ack: 1,
       };
     } catch (err) {
       console.log({ err });
       return {
         values,
-        errors,
+        errors: {} as Errors,
         ack: 0,
       };
     }

@@ -12,7 +12,7 @@ export const RegisterUserSchema = z
       .string()
       .trim()
       .nonempty("نام خانوادگی نمیتواند خالی باشد.")
-      .min(3, "نام خانوادگی باید حتی 3 حرف باشد."),
+      .min(3, "نام خانوادگی باید حداقل 3 حرف باشد."),
     phone: z
       .string()
       .trim()
